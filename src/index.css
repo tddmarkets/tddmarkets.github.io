@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0B0D10;
+  --color-surface: #12151A;
+  --color-elevated: #181C22;
+  --color-hairline: rgba(255, 255, 255, 0.06);
+  --color-hairline-strong: rgba(255, 255, 255, 0.12);
+
+  --color-ink: #F2EFE9;
+  --color-ink-secondary: #9AA0A8;
+  --color-ink-muted: #5C626B;
+
+  --color-accent: #E8B04B;
+  --color-profit: #2FD08A;
+  --color-loss: #FF5C6C;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --tdd-bg: #0B0D10;
+  --tdd-surface: #12151A;
+  --tdd-elevated: #181C22;
+  --tdd-hairline: rgba(255, 255, 255, 0.06);
+  --tdd-hairline-strong: rgba(255, 255, 255, 0.12);
+  --tdd-text-primary: #F2EFE9;
+  --tdd-text-secondary: #9AA0A8;
+  --tdd-text-muted: #5C626B;
+  --tdd-accent: #E8B04B;
+  --tdd-profit: #2FD08A;
+  --tdd-loss: #FF5C6C;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--tdd-bg);
+    color: var(--tdd-text-primary);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  body {
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .selectable-num {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  button,
+  [role='button'],
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus:not(:focus-visible),
+  [role='button']:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:focus-visible,
+  [role='button']:focus-visible,
+  a:focus-visible {
+    outline: 1.5px solid rgba(232, 176, 75, 0.65);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Solid Glass-Look Cards & Selective Backdrop-Filter Surfaces
+ * backdrop-filter is restricted strictly to: header, floating dock, and sheets
+ * -------------------------------------------------------------------------- */
+.tdd-glass {
+  position: relative;
+  border-style: solid;
+  border-width: 1px;
+  border-top-color: rgba(255, 255, 255, 0.16);
+  border-left-color: rgba(255, 255, 255, 0.11);
+  border-right-color: rgba(255, 255, 255, 0.055);
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+
+.tdd-glass-borderless {
+  border-width: 0;
+}
+
+/* Level 1 (Cards, segmented track, toast): solid glass-LOOK surface, NO backdrop-filter */
+.tdd-glass-l1 {
+  background: linear-gradient(
+    160deg,
+    rgba(28, 32, 40, 0.94) 0%,
+    rgba(19, 22, 28, 0.96) 56%,
+    rgba(15, 18, 23, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.26);
+}
+
+/* Level 2 (Header): grayscale frosted glass prevents colour bleed */
+.tdd-glass-header {
+  background-color: rgba(11, 13, 16, 0.62);
+  -webkit-backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 20px rgba(0, 0, 0, 0.36);
+}
+
+/* Level 2 (Floating Dock): grayscale frosted glass + neutral dark tint eliminates amber bleed */
+.tdd-glass-dock {
+  background-color: rgba(10, 12, 16, 0.62);
+  -webkit-backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.42),
+    0 14px 34px rgba(0, 0, 0, 0.48);
+}
+
+/* Level 3 (Bottom Sheets): grayscale frosted glass prevents colour bleed */
+.tdd-glass-sheet {
+  background-color: rgba(16, 19, 24, 0.78);
+  -webkit-backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  backdrop-filter: blur(20px) grayscale(1) brightness(0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 -2px 8px rgba(0, 0, 0, 0.40),
+    0 -18px 46px rgba(0, 0, 0, 0.60);
+}
+
+/* Solid toast surface (NO backdrop-filter) */
+.tdd-glass-l2-solid {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 34, 42, 0.96) 0%,
+    rgba(20, 23, 29, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 28px rgba(0, 0, 0, 0.56);
+}
+
+/* VIP Tier Edge Tints (restrained top-left light rim, zero mask-composite) */
+.tdd-glass-silver {
+  border-top-color: rgba(220, 225, 233, 0.28);
+  border-left-color: rgba(220, 225, 233, 0.18);
+  border-right-color: rgba(220, 225, 233, 0.09);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.tdd-glass-gold {
+  border-top-color: rgba(232, 176, 75, 0.38);
+  border-left-color: rgba(232, 176, 75, 0.24);
+  border-right-color: rgba(232, 176, 75, 0.11);
+  border-bottom-color: rgba(232, 176, 75, 0.06);
+}
+
+.tdd-glass-solid {
+  background-color: #14181E;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.38),
+    0 10px 24px rgba(0, 0, 0, 0.30);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tdd-glass-header,
+  .tdd-glass-dock,
+  .tdd-glass-sheet {
+    background-color: rgba(14, 16, 20, 0.92);
+  }
+}
+
+/* Calm desktop ambient backdrop around the 430x932 frame */
+.tdd-desktop-ambient {
+  background: radial-gradient(circle at 22% 14%, #111318 0%, #060709 62%);
+}
+
+/* Pre-rendered subtle tiled grain overlay (tiny inline SVG, zero blur) */
+.tdd-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' width='128' height='128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  opacity: 0.022;
+}
+
+/* Cheap kept animations (transform/opacity only) */
+
+/* Live green dot slow breathing pulse */
+@keyframes tdd-live-pulse {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.84);
+  }
+}
+
+.tdd-live-dot {
+  animation: tdd-live-pulse 3.2s ease-in-out infinite;
+}
+
+/* Next TP node subtle pulse ring (pure CSS compositor transform/opacity) */
+@keyframes tdd-ring-pulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.52);
+  }
+}
+
+.tdd-ring-pulse {
+  animation: tdd-ring-pulse 2.2s ease-in-out infinite;
+}
+
+/* Sentiment gauge tick gentle idle sway (±1° over 5s) */
+@keyframes tdd-gauge-sway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+.tdd-gauge-sway {
+  animation: tdd-gauge-sway 5s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 70px 72px;
+}
+
+/* Liquidation bar soft specular shimmer every ~6s */
+@keyframes tdd-bar-shimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  26%, 100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+.tdd-bar-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  animation: tdd-bar-shimmer 6s ease-in-out infinite;
+}
+
+/* Fast opacity-only Signals filter swap */
+@keyframes tdd-list-in {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tdd-list-in {
+  animation: tdd-list-in 90ms ease-out;
+}
+
+/* Tactile button light ripple */
+@keyframes tdd-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.30;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.tdd-ripple {
+  animation: tdd-ripple 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Primary amber button top-lit surface (no glow lines) */
+.tdd-btn-amber {
+  background: linear-gradient(180deg, #F0BF5E 0%, #E8B04B 52%, #D49A34 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(120, 74, 12, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 8px 18px -6px rgba(232, 176, 75, 0.34);
+}
+
+.tdd-btn-amber:active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 2px 4px rgba(100, 62, 10, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.tdd-btn-silver {
+  background: linear-gradient(180deg, #F4F5F8 0%, #DCE0E7 54%, #C2C7D1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.38),
+    0 8px 18px -6px rgba(210, 216, 226, 0.22);
+}
+
+.tdd-btn-silver:active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 2px 4px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+.tdd-btn-glass {
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+.tdd-btn-glass:active {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdd-live-dot,
+  .tdd-ring-pulse,
+  .tdd-gauge-sway,
+  .tdd-bar-shimmer,
+  .tdd-list-in {
+    animation: none;
+  }
+}

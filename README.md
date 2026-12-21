@@ -41,3 +41,5 @@ https://<username>.github.io/<repo-name>/
 ```
 
 Because the app uses `base: './'`, relative PWA manifest/icon paths, and `HashRouter`, refreshes and deep links work cleanly from any sub-path.
+
+
